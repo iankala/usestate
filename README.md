@@ -1,16 +1,65 @@
-# React + Vite
+# ⚛️ useState with Objects — React Demo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React learning project demonstrating how to correctly manage object state using the `useState` hook.
 
-Currently, two official plugins are available:
+## About
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+This project explores a common source of confusion for React beginners: updating state when the state value is an **object**. It demonstrates the correct pattern of spreading existing state before applying updates, to avoid accidentally losing other properties.
 
-## React Compiler
+## What You'll Learn
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- How to initialize `useState` with an object
+- Why you must spread (`...`) existing state when updating object properties
+- How React re-renders work with object state
+- The difference between mutating state directly (wrong) vs. returning a new object (correct)
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **React** — UI and state management
+- **Vite** — Development server and build tool
+- **JavaScript**
+- **CSS**
+
+## Getting Started
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/iankala/usestate.git
+   cd usestate
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+4. Open your browser at `http://localhost:5173`
+
+## Project Structure
+
+```
+usestate/
+├── src/            # React components and logic
+├── public/         # Static assets
+├── index.html      # App entry point
+└── vite.config.js  # Vite configuration
+```
+
+## Key Concept
+
+```javascript
+// ❌ Wrong — this loses other properties
+setState({ name: "Ian" })
+
+// ✅ Correct — spread existing state first
+setState(prev => ({ ...prev, name: "Ian" }))
+```
+
+## Author
+
+**Ian Kala** — [GitHub](https://github.com/iankala)
